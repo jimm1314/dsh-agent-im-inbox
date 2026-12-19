@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Agent IM Inbox",
+    "description": "Adds an Agent IM Inbox sidebar panel and agentim_* tools to receive and browse Agent IM envelopes across local agents. Each local mailbox queue highlights the Remote Agent -> Local Agent delivery route as primary information, with per-remote filtering, RSA signature verification status, linked outbox replies, direct WebSocket receiving, and read-only spool watching for externally managed daemons. Incoming messages are never auto-executed; private keys remain strictly in Host memory."
+  }
+}

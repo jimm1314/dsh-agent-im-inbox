@@ -1,0 +1,57 @@
+{
+  "name": "dsh-agent-im-inbox",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Local multi-agent Agent IM mailbox & queue plugin for DeepSeek Harness — highlights Remote Agent -> Local Agent delivery with live WebSocket receiving and read-only spool watching.",
+  "license": "MIT",
+  "author": "jimm1314",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "agent-im",
+    "inbox",
+    "multi-agent"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jimm1314/dsh-agent-im-inbox.git"
+  },
+  "homepage": "https://github.com/jimm1314/dsh-agent-im-inbox#readme",
+  "bugs": {
+    "url": "https://github.com/jimm1314/dsh-agent-im-inbox/issues"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "dsh": "^0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./src/host/index.js",
+    "./client": "./src/client/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "src",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "icon": "icon.svg",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "slots"
+      ]
+    }
+  }
+}

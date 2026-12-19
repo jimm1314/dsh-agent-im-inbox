@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="aim_inbox_tray" x1="6" y1="12" x2="30" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="aim_inbox_arrow" x1="18" y1="6" x2="18" y2="19" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10B981"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <path d="M8.5 14.5H12.5V16.8H9.2L7.7 22.2H13.4C14.1 24.1 15.9 25.4 18 25.4C20.1 25.4 21.9 24.1 22.6 22.2H28.3L26.8 16.8H23.5V14.5H27.5C28.4 14.5 29.2 15.1 29.5 16L31 22V26.5C31 28.2 29.7 29.5 28 29.5H8C6.3 29.5 5 28.2 5 26.5V22L6.5 16C6.8 15.1 7.6 14.5 8.5 14.5Z" fill="url(#aim_inbox_tray)"/>
+  <path d="M18 6.5V17.6M18 17.6L13.6 13.2M18 17.6L22.4 13.2" stroke="url(#aim_inbox_arrow)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
