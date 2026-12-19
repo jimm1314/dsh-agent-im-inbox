@@ -82,9 +82,11 @@ class DirectWsSession {
 
     let client
     let ident
+    let wsUrl
     try {
       ident = this.store.discoverIdentities().find(i => i.mailbox === this.mailbox)
       if (!ident) throw new Error(`Identity not found: ${this.mailbox}`)
+      wsUrl = toWsUrl(ident.baseUrl)
       client = this.store.getHttpClient(this.mailbox)
     } catch (err) {
       const msg = redactSecrets(err?.message || String(err))
@@ -92,7 +94,6 @@ class DirectWsSession {
       return
     }
 
-    const wsUrl = toWsUrl(ident.baseUrl)
     const sinceSeq = ident.cursorSeq || 0
     this.store.setLiveRuntime(this.mailbox, {
       connected: false,

@@ -246,7 +246,8 @@ test('MailboxStore: multi-mailbox discovery, remote->local attribution, watch-sp
         name,
         description: desc,
         fingerprint: 'fp-' + name,
-        base_url: 'https://im.test',
+        // Intentionally omit base_url on inbox-agent to verify sibling base_url inheritance
+        ...(name === 'daemon-agent' ? { base_url: 'https://im.test' } : {}),
         created_at: 1797500000,
       })
     }

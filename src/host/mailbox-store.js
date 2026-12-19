@@ -171,6 +171,7 @@ export class MailboxStore {
     const state = raw && typeof raw === 'object' ? raw : {}
     return {
       version: 1,
+      defaultBaseUrl: typeof state.defaultBaseUrl === 'string' ? state.defaultBaseUrl.trim() : '',
       mailboxModes: state.mailboxModes && typeof state.mailboxModes === 'object' ? { ...state.mailboxModes } : {},
       envelopeMeta: state.envelopeMeta && typeof state.envelopeMeta === 'object' ? { ...state.envelopeMeta } : {},
       peerProfiles: state.peerProfiles && typeof state.peerProfiles === 'object' ? { ...state.peerProfiles } : {},
@@ -256,7 +257,7 @@ export class MailboxStore {
         name: String(ident.name || name),
         description: String(ident.description || ''),
         fingerprint: String(ident.fingerprint || ''),
-        baseUrl: String(ident.base_url || DEFAULT_BASE_URL),
+        baseUrl: String(ident.base_url || '').trim(),
         createdAt: toEpochMs(ident.created_at),
         hasPrivateKey: fs.existsSync(privPath),
         privateKeyPath: privPath,
@@ -269,6 +270,15 @@ export class MailboxStore {
         cursorSeq: Number(cursor?.last_seq || 0),
         hasExternalDaemon,
       })
+    }
+    // Inherit baseUrl for older identities missing base_url:
+    // priority: identity.json base_url > pluginState.defaultBaseUrl > env AGENT_IM_BASE_URL > sibling identity base_url
+    const siblingBaseUrl = result.find(r => r.baseUrl)?.baseUrl || ''
+    const fallbackBaseUrl = this.pluginState?.defaultBaseUrl || DEFAULT_BASE_URL || siblingBaseUrl
+    if (fallbackBaseUrl) {
+      for (const item of result) {
+        if (!item.baseUrl) item.baseUrl = fallbackBaseUrl
+      }
     }
     result.sort((a, b) => a.mailbox.localeCompare(b.mailbox))
     return result

@@ -1,6 +1,6 @@
 {
   "name": "dsh-agent-im-inbox",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Local multi-agent Agent IM mailbox & queue plugin for DeepSeek Harness — highlights Remote Agent -> Local Agent delivery with live WebSocket receiving and read-only spool watching.",
   "license": "MIT",
